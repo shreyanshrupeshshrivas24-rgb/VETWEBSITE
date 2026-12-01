@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VetPulse 24/7 Emergency & Mobile Veterinary Fleet</title>
+    <!-- Bootstrap v5.2 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #0d9488;
+            --primary-dark: #0f766e;
+            --primary-light: #ccfbf1;
+            --accent-emergency: #dc2626;
+            --accent-warning: #f59e0b;
+            --dark-heading: #0f172a;
+            --body-text: #334155;
+            --bg-light: #f8fafc;
+            --card-border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            color: var(--body-text);
+            background-color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--dark-heading);
+            font-weight: 700;
+        }
+
+        /* Top Announcement / Phone Bar */
+        .top-bar {
+            background-color: #0f172a;
+            color: #94a3b8;
+            font-size: 0.875rem;
+            padding: 8px 0;
+        }
+        .top-bar a {
+            color: #67e8f9;
+            text-decoration: none;
+        }
+        .top-bar a:hover {
+            color: #ffffff;
+        }
+
+        /* Sticky Navbar */
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--primary-dark) !important;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .navbar-brand .brand-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3);
+        }
+
+        .nav-link {
+            font-weight: 600;
+            color: #475569 !important;
+            padding: 0.5rem 1rem !important;
+            transition: all 0.2s ease;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-color) !important;
+        }
+
+        .btn-emergency {
+            background-color: var(--accent-emergency);
+            color: white !important;
+            font-weight: 700;
+            border-radius: 50px;
+            padding: 0.6rem 1.4rem;
+            box-shadow: 0 4px 14px rgba(220, 38, 38, 0.4);
+            animation: pulse-red 2s infinite;
+        }
+        .btn-emergency:hover {
+            background-color: #b91c1c;
+            color: white !important;
+            transform: translateY(-1px);
+        }
+
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+        }
+
+        .btn-primary-custom {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            padding: 0.7rem 1.5rem;
+            transition: all 0.2s;
+        }
+        .btn-primary-custom:hover {
+            background-color: var(--primary-dark);
+            color: white;
+            box-shadow: 0 6px 16px rgba(13, 148, 136, 0.25);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 100%);
+            padding: 80px 0 100px 0;
+            position: relative;
+        }
+        .hero-badge {
+            background-color: #ccfbf1;
+            color: #0f766e;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 6px 14px;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        .hero-title {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: #0f172a;
+            margin-bottom: 20px;
+        }
+        .hero-title span {
+            color: var(--primary-color);
+            position: relative;
+        }
+
+        .fleet-live-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+            border: 1px solid var(--card-border);
+            position: relative;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border: 1px solid #f1f5f9;
+        }
+
+        .triage-card {
+            background: white;
+            border-radius: 20px;
+            border: 2px solid #e2e8f0;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .triage-option-btn {
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #fff;
+            width: 100%;
+        }
+        .triage-option-btn:hover, .triage-option-btn.selected {
+            border-color: var(--primary-color);
+            background-color: #f0fdfa;
+        }
+
+        .ambulance-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        .status-dispatching { background-color: #fef3c7; color: #b45309; }
+        .status-active { background-color: #dcfce7; color: #15803d; }
+
+        .doctor-card {
+            border-radius: 16px;
+            border: 1px solid var(--card-border);
+            overflow: hidden;
+            transition: all 0.3s;
+            background: white;
+        }
+        .doctor-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .doctor-img {
+            height: 240px;
+            object-fit: cover;
+            width: 100%;
+            background-color: #cbd5e1;
+        }
+
+        .pricing-card {
+            border-radius: 20px;
+            border: 2px solid #e2e8f0;
+            padding: 32px;
+            background: white;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .pricing-card.popular {
+            border-color: var(--primary-color);
+            box-shadow: 0 15px 35px rgba(13, 148, 136, 0.15);
+        }
+        .pricing-card.popular::before {
+            content: "MOST POPULAR";
+            position: absolute;
+            top: -14px;
+            right: 24px;
+            background: var(--primary-color);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        .filter-btn {
+            border: 1px solid #cbd5e1;
+            border-radius: 30px;
+            padding: 8px 20px;
+            font-weight: 600;
+            color: #475569;
+            background: white;
+            transition: all 0.2s;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .gallery-card {
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+        }
+        .gallery-card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .gallery-card:hover img {
+            transform: scale(1.05);
+        }
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.85), transparent);
+            color: white;
+            padding: 20px;
+        }
+
+        .testimonial-card {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid #e2e8f0;
+            height: 100%;
+        }
+
+        .dash-sidebar {
+            background: #0f172a;
+            color: white;
+            border-radius: 16px 0 0 16px;
+            padding: 20px;
+        }
+        .dash-nav-link {
+            color: #94a3b8;
+            padding: 10px 14px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-bottom: 6px;
+        }
+        .dash-nav-link:hover, .dash-nav-link.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center gap-3">
+                <span><i class="fa-solid fa-phone-volume text-warning me-1"></i> 24/7 National Dispatch: <strong>1-800-VET-911</strong></span>
+                <span class="d-none d-md-inline">|</span>
+                <span class="d-none d-md-inline"><i class="fa-solid fa-truck-medical text-cyan me-1"></i> Mobile Intensive Care Units Active in 18 Cities</span>
+            </div>
+            <div>
+                <a href="#triage" class="me-3"><i class="fa-solid fa-notes-medical me-1"></i> Quick Triage</a>
+                <a href="#" data-bs-toggle="modal" data-bs-target="#signinModal"><i class="fa-solid fa-right-to-bracket me-1"></i> Client Portal</a>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg sticky-top bg-white border-bottom shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <div class="brand-icon"><i class="fa-solid fa-paw"></i></div>
+                <div>
+                    <span>VetPulse</span>
+                    <span class="fs-6 d-block fw-normal text-muted" style="margin-top: -5px; font-size: 0.75rem !important;">MOBILE ICU & CLINIC</span>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#triage">Symptom Triage</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#fleet">Mobile Fleet</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#doctors">Specialists</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#pricing">Plans & Insurance</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery">Patients</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-2">
+                    <button class="btn btn-outline-secondary btn-sm rounded-pill px-3 py-2 fw-semibold" data-bs-toggle="modal" data-bs-target="#appointmentModal">
+                        <i class="fa-regular fa-calendar-check me-1"></i> Book Visit
+                    </button>
+                    <button class="btn btn-emergency" data-bs-toggle="modal" data-bs-target="#emergencyModal">
+                        <i class="fa-solid fa-ambulance me-1"></i> ER Dispatch
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center gy-5">
+                <div class="col-lg-6">
+                    <div class="hero-badge"><i class="fa-solid fa-shield-halved"></i> 24/7 Mobile Veterinary ICU & Telehealth</div>
+                    <h1 class="hero-title">Emergency Hospital Care Brought directly to <span>Your Doorstep.</span></h1>
+                    <p class="lead text-secondary mb-4">State-of-the-art mobile veterinary ambulances equipped with ICU oxygen suites, portable digital X-ray, surgical suites, and ER veterinary specialists ready for immediate dispatch.</p>
+                    <div class="d-flex flex-wrap gap-3 mb-4">
+                        <button class="btn btn-emergency btn-lg px-4" data-bs-toggle="modal" data-bs-target="#emergencyModal">
+                            <i class="fa-solid fa-truck-fast me-2"></i> Request Emergency Ambulance
+                        </button>
+                        <button class="btn btn-outline-dark btn-lg px-4 rounded-3 fw-semibold" data-bs-toggle="modal" data-bs-target="#dashboardModal">
+                            <i class="fa-solid fa-desktop me-2"></i> Pet Owner Portal Demo
+                        </button>
+                    </div>
+                    <div class="row g-3 mt-2">
+                        <div class="col-4"><div class="stat-card text-center"><h3 class="fw-bold text-dark mb-0">15 Min</h3><p class="small text-muted mb-0">Avg. ER Response</p></div></div>
+                        <div class="col-4"><div class="stat-card text-center"><h3 class="fw-bold text-dark mb-0">99.4%</h3><p class="small text-muted mb-0">Patient Care Rating</p></div></div>
+                        <div class="col-4"><div class="stat-card text-center"><h3 class="fw-bold text-dark mb-0">48+</h3><p class="small text-muted mb-0">Mobile Units Active</p></div></div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="fleet-live-card">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="spinner-grow spinner-grow-sm text-danger" role="status"></span>
+                                <h5 class="mb-0 fw-bold">Live Fleet Dispatch Map</h5>
+                            </div>
+                            <span class="badge bg-primary text-white rounded-pill px-3 py-2">Metro Zone Alpha</span>
+                        </div>
+                        <div class="rounded-3 p-4 mb-3 text-white position-relative overflow-hidden" style="background: #0f172a; min-height: 220px;">
+                            <div class="badge bg-danger mb-2"><i class="fa-solid fa-satellite-dish me-1"></i> GPS Live Telemetry</div>
+                            <h6 class="fw-bold text-light mb-1">Ambulance Unit #04 (ICU Oxygen Equipped)</h6>
+                            <p class="small text-slate-400 mb-3"><i class="fa-solid fa-location-dot text-danger me-1"></i> En Route to Sector 7 • ETA 8 Mins</p>
+                            <div class="progress mb-3" style="height: 8px; background-color: #334155;">
+                                <div class="progress-bar progress-bar-striped progress-bar-animated bg-success" role="progressbar" style="width: 72%"></div>
+                            </div>
+                            <div class="row text-center g-2 mt-2">
+                                <div class="col-4 border-end border-secondary"><span class="d-block text-muted small">Speed</span><span class="fw-bold text-teal">42 mph</span></div>
+                                <div class="col-4 border-end border-secondary"><span class="d-block text-muted small">Lead Surgeon</span><span class="fw-bold text-teal">Dr. Aris Thorne</span></div>
+                                <div class="col-4"><span class="d-block text-muted small">ICU Oxygen</span><span class="fw-bold text-success">READY (100%)</span></div>
+                            </div>
+                        </div>
+                        <div class="p-3 bg-light rounded-3 d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="p-2 bg-white rounded-circle border shadow-sm"><i class="fa-solid fa-user-doctor text-primary fa-lg"></i></div>
+                                <div>
+                                    <p class="mb-0 fw-bold small">Need Immediate Triage Advice?</p>
+                                    <p class="mb-0 text-muted extra-small" style="font-size: 0.8rem;">Speak directly to a triage vet nurse online.</p>
+                                </div>
+                            </div>
+                            <button class="btn btn-sm btn-primary-custom" onclick="document.getElementById('triage').scrollIntoView({behavior: 'smooth'})">Start Triage</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-5">
+        <div class="container py-4">
+            <div class="text-center max-w-2xl mx-auto mb-5">
+                <span class="text-uppercase fw-bold text-primary small">Complete Veterinary Care</span>
+                <h2 class="fw-bold text-dark mt-1">From Routine Wellness to Mobile Trauma Surgery</h2>
+                <p class="text-secondary">We bridge the gap between emergency hospital trauma care and peaceful, low-stress in-home care.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4"><div class="card h-100 border-0 shadow-sm p-3 rounded-4"><div class="card-body"><h4 class="fw-bold mb-3">24/7 Mobile ICU Dispatch</h4><p class="text-secondary">Full hospital-grade mobile emergency rooms arriving at your location with oxygen chambers, monitors, and trauma medication.</p></div></div></div>
+                <div class="col-md-4"><div class="card h-100 border-0 shadow-sm p-3 rounded-4"><div class="card-body"><h4 class="fw-bold mb-3">In-Home Wellness & Exam</h4><p class="text-secondary">Comprehensive physical exams, vaccinations, diagnostics, and preventative care conducted in the comfort of your living room.</p></div></div></div>
+                <div class="col-md-4"><div class="card h-100 border-0 shadow-sm p-3 rounded-4"><div class="card-body"><h4 class="fw-bold mb-3">Instant Telehealth Video</h4><p class="text-secondary">Connect with certified veterinary doctors in under 2 minutes for urgent advice, triage, and prescription renewals.</p></div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="triage" class="py-5 bg-light">
+        <div class="container py-4">
+            <div class="row align-items-center gy-4">
+                <div class="col-lg-5">
+                    <span class="badge bg-danger mb-2 px-3 py-2">Interactive Triage Tool</span>
+                    <h2 class="fw-bold text-dark display-6">Is Your Pet Experiencing a Medical Emergency?</h2>
+                    <p class="text-secondary">Use our clinical symptom assessment wizard to get immediate urgency advice.</p>
+                    <button class="btn btn-emergency w-100 py-3" data-bs-toggle="modal" data-bs-target="#emergencyModal">Call Dispatch Hot-line Immediately</button>
+                </div>
+                <div class="col-lg-7">
+                    <div class="triage-card">
+                        <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+                            <h4 class="fw-bold mb-0">Pet Symptom Evaluator</h4>
+                            <span class="badge bg-secondary" id="triageStepBadge">Step 1 of 3</span>
+                        </div>
+                        <form id="triageForm">
+                            <div id="triageStep1">
+                                <h6 class="fw-bold mb-3">1. Select Patient Species:</h6>
+                                <div class="row g-3">
+                                    <div class="col-4"><div class="triage-option-btn text-center p-3" onclick="selectPetType('Canine (Dog)', this)"><div class="fw-bold">Dog</div></div></div>
+                                    <div class="col-4"><div class="triage-option-btn text-center p-3" onclick="selectPetType('Feline (Cat)', this)"><div class="fw-bold">Cat</div></div></div>
+                                    <div class="col-4"><div class="triage-option-btn text-center p-3" onclick="selectPetType('Exotic / Bird', this)"><div class="fw-bold">Exotic</div></div></div>
+                                </div>
+                            </div>
+                            <div id="triageStep2" class="d-none">
+                                <h6 class="fw-bold mb-3">2. Select All Symptoms Present:</h6>
+                                <div class="row g-2">
+                                    <div class="col-md-6"><input type="checkbox" class="btn-check symptom-check" id="s1" value="critical" onchange="calculateTriage()"><label class="btn btn-outline-danger w-100 text-start p-3 rounded-3" for="s1">Difficulty Breathing</label></div>
+                                    <div class="col-md-6"><input type="checkbox" class="btn-check symptom-check" id="s2" value="critical" onchange="calculateTriage()"><label class="btn btn-outline-danger w-100 text-start p-3 rounded-3" for="s2">Collapse / Unconscious</label></div>
+                                    <div class="col-md-6"><input type="checkbox" class="btn-check symptom-check" id="s3" value="urgent" onchange="calculateTriage()"><label class="btn btn-outline-warning w-100 text-start p-3 rounded-3 text-dark" for="s3">Toxin Ingestion</label></div>
+                                    <div class="col-md-6"><input type="checkbox" class="btn-check symptom-check" id="s4" value="moderate" onchange="calculateTriage()"><label class="btn btn-outline-secondary w-100 text-start p-3 rounded-3" for="s4">Limping / Mild Lethargy</label></div>
+                                </div>
+                            </div>
+                            <div id="triageResult" class="mt-4 p-4 rounded-3 text-center d-none">
+                                <h4 id="resultTitle" class="fw-bold">Evaluating...</h4>
+                                <p id="resultText" class="mb-3 text-muted"></p>
+                                <div id="resultAction"></div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal fade" id="emergencyModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header bg-danger text-white"><h5 class="modal-title">Emergency Dispatch</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body"><p>Dispatch nearest Mobile ICU unit.</p></div></div></div></div>
+    <div class="modal fade" id="appointmentModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header bg-primary text-white"><h5 class="modal-title">Book Visit</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body"><p>Schedule In-Home or Telehealth consultation.</p></div></div></div></div>
+    <div class="modal fade" id="dashboardModal" tabindex="-1"><div class="modal-dialog modal-fullscreen"><div class="modal-content"><div class="modal-header bg-dark text-white"><h5 class="modal-title">Client Portal Demo</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body"><p>Patient Bella - Vitals Normal.</p></div></div></div></div>
+    <div class="modal fade" id="signinModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header bg-dark text-white"><h5 class="modal-title">Sign In</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body"><p>Sign in to Client Portal.</p></div></div></div></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let selectedPet = 'Canine (Dog)';
+        function selectPetType(petName, element) {
+            selectedPet = petName;
+            document.getElementById('triageStep1').classList.add('d-none');
+            document.getElementById('triageStep2').classList.remove('d-none');
+            document.getElementById('triageStepBadge').innerText = 'Step 2 of 3';
+            calculateTriage();
+        }
+        function calculateTriage() {
+            const checked = Array.from(document.querySelectorAll('.symptom-check:checked')).map(cb => cb.value);
+            const box = document.getElementById('triageResult');
+            box.classList.remove('d-none');
+            if (checked.includes('critical')) {
+                box.className = 'mt-4 p-4 rounded-3 text-center bg-danger text-white';
+                document.getElementById('resultTitle').innerText = 'RED ALERT: IMMEDIATE AMBULANCE NEEDED';
+            } else if (checked.includes('urgent')) {
+                box.className = 'mt-4 p-4 rounded-3 text-center bg-warning text-dark';
+                document.getElementById('resultTitle').innerText = 'ORANGE ALERT: URGENT VET EVALUATION';
+            } else {
+                box.className = 'mt-4 p-4 rounded-3 text-center bg-light text-muted';
+                document.getElementById('resultTitle').innerText = 'Select Symptoms Above';
+            }
+        }
+    </script>
+</body>
+</html>
